@@ -44,7 +44,8 @@ public class PunishmentController extends BaseController {
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<Punishment> updatePunishment(@PathVariable final UUID id, @RequestBody final Punishment punishment) {
+  public ResponseEntity<Punishment> updatePunishment(@PathVariable final UUID id, 
+                                                     @RequestBody final Punishment punishment) {
     return ResponseEntity.ok(punishmentService.updatePunishment(id, punishment));
   }
 

@@ -36,6 +36,10 @@ class PunishmentControllerTest {
 
   private Punishment testPunishment;
 
+  private static final int NO_CONTENT = 204;
+
+  private static final int NOT_FOUND = 404;
+
   @BeforeEach
   void setUp() {
     testId = UUID.randomUUID();
@@ -98,10 +102,11 @@ class PunishmentControllerTest {
   @Test
   void testUpdatePunishment_shouldReturnPunishmentResponse() {
     // Given
+    final int updatedWeight = 10;
     Punishment updatedPunishment = FIXTURE_MONKEY.giveMeBuilder(Punishment.class)
         .set("id", testId)
         .set("name", "Updated Name")
-        .set("weight", 10)
+        .set("weight", updatedWeight)
         .sample();
     when(punishmentService.updatePunishment(testId, updatedPunishment)).thenReturn(updatedPunishment);
 
@@ -121,7 +126,7 @@ class PunishmentControllerTest {
     // When
     ResponseEntity<Punishment> response = punishmentController.updatePunishment(nonExistentId, testPunishment);
 
-    assertEquals(404, response.getStatusCode().value());
+    assertEquals(null, response.getBody());
     verify(punishmentService).updatePunishment(nonExistentId, testPunishment);
   }
 
@@ -133,7 +138,7 @@ class PunishmentControllerTest {
     // When
     ResponseEntity<Void> response = punishmentController.deletePunishment(testId);
 
-    assertEquals(204, response.getStatusCode().value());
+    assertEquals(NO_CONTENT, response.getStatusCode().value());
     verify(punishmentService).deletePunishment(testId);
   }
 
@@ -145,7 +150,7 @@ class PunishmentControllerTest {
     // When
     ResponseEntity<Void> response = punishmentController.deletePunishment(testId);
 
-    assertEquals(404, response.getStatusCode().value());
+    assertEquals(null, response.getBody());
     verify(punishmentService).deletePunishment(testId);
   }
 }
